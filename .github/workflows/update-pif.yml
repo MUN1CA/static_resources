@@ -1,0 +1,58 @@
+name: Update pif.json
+
+on:
+  schedule:
+    # Run twice a month (1st and 15th at 04:00 UTC)
+    - cron: '0 4 1,15 * *'
+  workflow_dispatch:
+    inputs:
+      device:
+        description: 'Pixel device codename (e.g. bluejay, blazer, shiba)'
+        required: false
+        default: 'panther'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-pif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Generate pif/pif.json
+        env:
+          TARGET_DEVICE: ${{ inputs.device || 'panther' }}
+        run: |
+          chmod +x scripts/generate_pif.sh
+          bash scripts/generate_pif.sh --device "$TARGET_DEVICE" --output pif/pif.json
+
+      - name: Check for meaningful changes and push
+        run: |
+          if [ -z "$(git status --porcelain pif/pif.json)" ]; then
+            echo "No changes to pif/pif.json; skipping commit and push."
+            exit 0
+          fi
+
+          # If pif/pif.json already exists in HEAD, verify whether fields other than VERSION changed.
+          if git cat-file -e HEAD:pif/pif.json 2>/dev/null; then
+            OLD_WITHOUT_VERSION="$(git show HEAD:pif/pif.json | jq -S 'del(.VERSION)')"
+            NEW_WITHOUT_VERSION="$(jq -S 'del(.VERSION)' pif/pif.json)"
+            if [ "$OLD_WITHOUT_VERSION" = "$NEW_WITHOUT_VERSION" ]; then
+              echo "Only VERSION changed in pif/pif.json; skipping commit and push."
+              git checkout -- pif/pif.json
+              exit 0
+            fi
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pif/pif.json
+          DEVICE_NAME="$(jq -r '.DEVICE' pif/pif.json)"
+          BUILD_ID="$(jq -r '.ID' pif/pif.json)"
+          git commit -m "pif: update $DEVICE_NAME ($BUILD_ID)"
+          git push

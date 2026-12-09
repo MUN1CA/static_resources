@@ -1,6 +1,13 @@
 {
-  "VERSION": "20261011",
-  "FINGERPRINT": "google/bluejay_beta/bluejay:CANARY/ZP11.260918.007/16484274:user/release-keys",
-  "SECURITY_PATCH": "2026-10-05",
-  "DEVICE_INITIAL_SDK_INT": "32"
+  "VERSION": "20261209",
+  "MANUFACTURER": "Google",
+  "MODEL": "Pixel 6a",
+  "DEVICE": "bluejay",
+  "PRODUCT": "bluejay_beta",
+  "FINGERPRINT": "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys",
+  "RELEASE": "CANARY",
+  "ID": "ZP11.261016.008",
+  "INCREMENTAL": "16754936",
+  "SECURITY_PATCH": "2026-11-05",
+  "FIRST_API_LEVEL": "32"
 }
