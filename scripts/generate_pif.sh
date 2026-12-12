@@ -235,7 +235,7 @@ JSON_CONTENT="$(cat <<EOF
   "ID": "$(json_escape "$ID")",
   "INCREMENTAL": "$(json_escape "$INCREMENTAL")",
   "SECURITY_PATCH": "$(json_escape "$SECURITY_PATCH")",
-  "DEVICE_INITIAL_SDK_INT": "$OUTPUT_INITIAL_SDK_INT"
+  "DEVICE_INITIAL_SDK_INT": "$(json_escape "$DEVICE_INITIAL_SDK_INT")"
 }
 EOF
 )"
