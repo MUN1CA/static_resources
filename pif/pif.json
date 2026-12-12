@@ -1,5 +1,5 @@
 {
-  "VERSION": "20261209",
+  "VERSION": "20261212",
   "MANUFACTURER": "Google",
   "MODEL": "Pixel 7",
   "DEVICE": "panther",
@@ -9,5 +9,5 @@
   "ID": "ZP11.261016.008",
   "INCREMENTAL": "16754936",
   "SECURITY_PATCH": "2026-11-05",
-  "DEVICE_INITIAL_SDK_INT": "32"
+  "DEVICE_INITIAL_SDK_INT": "33"
 }
