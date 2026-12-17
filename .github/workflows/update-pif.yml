@@ -9,7 +9,7 @@ on:
       device:
         description: 'Pixel device codename (e.g. bluejay, blazer, shiba)'
         required: false
-        default: 'panther'
+        default: 'shiba'
         type: string
 
 permissions:
@@ -28,8 +28,8 @@ jobs:
         env:
           TARGET_DEVICE: ${{ inputs.device || 'panther' }}
         run: |
-          chmod +x scripts/generate_pif.sh
-          bash scripts/generate_pif.sh --device "$TARGET_DEVICE" --output pif/pif.json
+          chmod +x scripts/autopif4-json.sh
+          bash scripts/autopif4-json.sh --device "$TARGET_DEVICE" --output pif/pif.json
 
       - name: Check for meaningful changes and push
         run: |
